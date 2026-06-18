@@ -19,6 +19,16 @@ func NewEmphasisParser() *EmphasisParser {
 }
 
 func (p *EmphasisParser) Parse(cursor *common.Cursor, ctx *inlineparsers.Context) *ast.Node {
+	node, delimiter := ParseEmphasis(cursor)
+
+	if delimiter != nil && (delimiter.CanOpen || delimiter.CanClose) {
+		ctx.DelimiterStack().Push(delimiter)
+	}
+
+	return node
+}
+
+func ParseEmphasis(cursor *common.Cursor) (node *ast.Node, delimiter *ast.Delimiter) {
 	mark := cursor.Current()
 	markIndex := cursor.Index()
 	markCount := 0
@@ -71,11 +81,11 @@ func (p *EmphasisParser) Parse(cursor *common.Cursor, ctx *inlineparsers.Context
 		}
 	}
 
-	node := inlinenodes.NewTextNode(strings.Repeat(string(mark), markCount))
+	node = inlinenodes.NewTextNode(strings.Repeat(string(mark), markCount))
 	node.Mark = mark
 
 	if canOpen || canClose {
-		ctx.DelimiterStack().Push(ast.NewDelimiter(
+		delimiter = ast.NewDelimiter(
 			cmkdelimiters.Emphasis,
 			mark,
 			markCount,
@@ -87,8 +97,8 @@ func (p *EmphasisParser) Parse(cursor *common.Cursor, ctx *inlineparsers.Context
 			nextChar,
 			markIndex,
 			node,
-		))
+		)
 	}
 
-	return node
+	return node, delimiter
 }
