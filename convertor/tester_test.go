@@ -10,7 +10,7 @@ import (
 
 func TestConverterTester_Run(t *testing.T) {
 	converter, _ := New([]setting.Setting{})
-	specs := map[string][]ConverterTestSpec{
+	specs := map[string][]TestSpec{
 		"IndentedCode": {
 			{"\tfoobar", "<pre><code>foobar\n</code></pre>\n", 4, "IndentedCode"},
 			{"\tfoobar\n\t123456", "<pre><code>foobar\n123456\n</code></pre>\n", 5, "IndentedCode"},
@@ -36,7 +36,7 @@ Section: IndentedCode 0/2
 Section: Paragraph 1/3
 
 `
-	output := (&ConverterTester{}).Run(assertEqual, specs, converter)
+	output := (&Tester{}).Run(assertEqual, specs, converter)
 
 	assert.Equal(t, expected, output)
 }

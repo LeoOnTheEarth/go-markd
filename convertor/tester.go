@@ -7,19 +7,19 @@ import (
 	"strings"
 )
 
-type ConverterTester struct {
+type Tester struct {
 }
 
-type ConverterTestSpec struct {
+type TestSpec struct {
 	Markdown string // Markdown content
 	HTML     string // Rendered HTML
 	Example  int    // Example number
 	Section  string // Section name
 }
 
-func (tester *ConverterTester) Run(
+func (tester *Tester) Run(
 	assertEqual func(expected, actual, message string) bool,
-	specs map[string][]ConverterTestSpec,
+	specs map[string][]TestSpec,
 	converter *Convertor,
 ) string {
 	sections := slices.Sorted(maps.Keys(specs))

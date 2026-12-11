@@ -26,7 +26,7 @@ func Test_CommonMark_Converter(t *testing.T) {
 		return assert.Equal(t, expected, actual, message)
 	}
 
-	fmt.Print((&convertor.ConverterTester{}).Run(assertEqual, downloadAllSpecs(), converter))
+	fmt.Print((&convertor.Tester{}).Run(assertEqual, downloadAllSpecs(), converter))
 }
 
 func Test_NewConvertor_WithError(t *testing.T) {
@@ -50,7 +50,7 @@ func Test_NewConvertor_WithError(t *testing.T) {
 //	  ],
 //	  "Section #2": [...]
 //	}
-func downloadAllSpecs() map[string][]convertor.ConverterTestSpec {
+func downloadAllSpecs() map[string][]convertor.TestSpec {
 	var err error
 	var response *http.Response
 
@@ -72,8 +72,8 @@ func downloadAllSpecs() map[string][]convertor.ConverterTestSpec {
 		return nil
 	}
 
-	var specs []convertor.ConverterTestSpec
-	allSpecs := map[string][]convertor.ConverterTestSpec{}
+	var specs []convertor.TestSpec
+	allSpecs := map[string][]convertor.TestSpec{}
 
 	if err = json.Unmarshal(buffer.Bytes(), &specs); err != nil {
 		panic(err)
@@ -81,7 +81,7 @@ func downloadAllSpecs() map[string][]convertor.ConverterTestSpec {
 
 	for _, s := range specs {
 		if _, ok := allSpecs[s.Section]; false == ok {
-			allSpecs[s.Section] = []convertor.ConverterTestSpec{}
+			allSpecs[s.Section] = []convertor.TestSpec{}
 		}
 
 		modifySpecialSpec(s.Example, &s)
@@ -92,7 +92,7 @@ func downloadAllSpecs() map[string][]convertor.ConverterTestSpec {
 	return allSpecs
 }
 
-func modifySpecialSpec(exampleNumber int, spec *convertor.ConverterTestSpec) {
+func modifySpecialSpec(exampleNumber int, spec *convertor.TestSpec) {
 	if exampleNumber == 540 {
 		spec.Markdown = "[ẞ]\n\n[ẞ]: /url\n" // Original: "[ẞ]\n\n[SS]: /url"
 	}

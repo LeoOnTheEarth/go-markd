@@ -20,7 +20,7 @@ func Test_GFM_Converter(t *testing.T) {
 		return assert.Equal(t, expected, actual, message)
 	}
 
-	fmt.Print((&convertor.ConverterTester{}).Run(assertEqual, testSpecs(), converter))
+	fmt.Print((&convertor.Tester{}).Run(assertEqual, testSpecs(), converter))
 }
 
 func Test_NewConvertor_WithError(t *testing.T) {
@@ -30,8 +30,8 @@ func Test_NewConvertor_WithError(t *testing.T) {
 	assert.Equal(t, setting.InvalidSettingForTestingError, err)
 }
 
-func testSpecs() map[string][]convertor.ConverterTestSpec {
-	return map[string][]convertor.ConverterTestSpec{
+func testSpecs() map[string][]convertor.TestSpec {
+	return map[string][]convertor.TestSpec{
 		"Table": {
 			{
 				`| foo | bar |
